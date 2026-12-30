@@ -354,9 +354,8 @@
   }).addTo(map);
 
   // Custom icons supplied by user
-  const ICON_TPA_URL = '/assets/aistudio/image_9aca0c38.png';
-  const ICON_TPS_URL = '/assets/aistudio/image_a4c791db.png';
-
+  const ICON_TPA_URL = 'legend/icon-tpa.png';
+  const ICON_TPS_URL = 'legend/icon-tps.png';
   function createPointIcon(imgUrl, altText, variant, size) {
     return L.divIcon({
       className: 'map-pin-wrapper',
@@ -391,7 +390,7 @@
     onEachFeature: (_feature, layer) => {
       layer.bindPopup(`
         <img
-          src="/gambartpa"
+          src="images/tpa-mojokerto.jpg"
           alt="Foto lokasi TPA Mojokerto"
           class="popup-photo"
           referrerpolicy="no-referrer"
