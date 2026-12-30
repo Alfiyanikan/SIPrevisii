@@ -353,9 +353,10 @@
     }
   }).addTo(map);
 
-  // Custom icons supplied by user
-  const ICON_TPA_URL = 'legend/icon-tpa.png';
-  const ICON_TPS_URL = 'legend/icon-tps.png';
+  // Embedded PNG icons so TPA (A) and TPS (S) always render on GitHub Pages and local server
+  const ICON_TPA_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAAA9CAYAAAAal7HUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAARRSURBVGhD7Zs9cuowFIUPby32MBQsQOzAzCuoUqaUWyhSUqVMYVq7fGUqioy9A7yAFAxj78XvCoQtG+P4R8Yw5JtosIEkHEn3nitpGCUEnpQ/8vEp+RX/rDy1+I4JL0Zgf2Ar7zBZwF1a8uYBEOJb43PRcUpjiRPJ1x6ATtM+2Hry6kyIz69YXj8AshNa4Cc8N+rnxumVx6C1+MhhJcJPjT+I+pbTPsbXZyivL/G2gbzSRYw4pibvtCE7oRmRk7DCaOebpsRH/4ezwt9mXFtSbSXe54UPVNJY109Y2cF6OreF+GuJrti6Jb6qnCJa584lmsd8sEXR4Mrx0CX0o/31nCII95G8ak9D8TE27/WkC/QnPr00Ex9/oSLJX+K9Y9NTzcMmprzqgJz+tfgpDsta69i8QcJrsLAJYI/mabwz7mC9GMu7PIftHKs0Ojj8xEWb5U4c2Hide1Q0qzBwfwdXx/rp2AV1yC1ifuj5woKnc8UXRfQjmrzXRG3xOW9nTlL9OaLEUYuTO61364kvxF+dOM7nh2YxWqeIKjbWooNrx7yorc8YhiGvqmn1O5sZzFUTS8kg/c1ywbEL7oWLzZFmrengd9rM0Au5CWX2W3In4qlynGU2eivuQnxgm8jCnMFxaOn0I/Q+3we5SmtuIJ5G1Z5hNrvWRlBnO3P+YVleO11idixxZez3SN0lMLVzxqqV+IR95uuJx014zEGkpWatzw3EW3CTCFSeVrZkt0S9SkAfNxp541jkVLUh6E98vMFsNMJoZmMT3OdBRm/ig4/VaSkaelhtu2859UFP4sVInw2Y/PjtPg8vexJvwHJ3ZKMRfH+Nv8OE9I/0nPCoEywLRhycCp2+NvRa0rN4CoDAxsgU21ohwtUHLV9awBg452kg6UKb+DgIEBxbfnQNa4GsUhd7+efX5fmbsua/ynQN133Dy4V6A+MX6hTqHMY4Fk2rXVnpdUQtMy9PasSuDn24xE93c9T3l+zyFMvbY91a2BrTsIOraeRpBKbysgRjucNu58JKE1+E7EBmivFACbGHmP/GIZ3JAWxaudn2Jh8O8YHeJWETaDh+aIU28ebkHJAh0mM0ITIM4XkrzOdXkt10TPNmGLSJN5R5/30e+mifHTjwRXZwoTyv5dipJfqmvTlJrSg9QbXeEIndFrIprqTi+JBO+kHRJ94YU+oqQis2KnKWrgs3y3a54+fpUNmO6CHhEd+HY3VfToxs4BkGnPU6xZvIct6ezKwOw9mcQKN41etVuyuiePyANifQOu1L7a6I6vED2pxAq3jV7q6i2t/A9JPwiNTrC6g2N6THC/SKL/P6AvdicwK94lWvr7Q7wbA2J9A87Qt2J9frWQsUjx/W5gSaxat252FumjBzbZ4dSA5sc4LeEl4nlNwh4AuxJBK7Nuqz3WeO9i8Vxhsbr581Fi7TNXaVZ3MiTOhBnOicnjghwocedJzy/H6j8ll5YvHAf//JCrp/JLI1AAAAAElFTkSuQmCC';
+  const ICON_TPS_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADoAAAA5CAYAAABnLziGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAOqSURBVGhD7Zs9kpswFMefcxYYjwsfQNzAe4iU0HqLLVNtmQK3dpkyVYqMuAEcYAuPR9yFPIEwkmw+JIRhHP9234Bt1tYfvS+Bd1Ug8B/wTWyfnpfQZ+Ml9Nl4CX0YeQKHKIDVatVYEEGSi9ddwevofNAixCHwYdwaKWImDnPAvDOa/IGT2L0lg99/3U3rrELzy5fYu092ZmJvPIOE5kkEQSDFUGkBRIcEXIfSZAgXboXF5E78SBZScaQFNLz/nsKIwyDtEcqKmNQfTIpaE1MGGGJKseVxyahHqDoQEsYFpQzl4w+lBWO4RRsFi4vwejJr4yfVoUqk13VpqA9CGKkG42441Ukbe97aGFBHGYrtiFMSOxQ7HQOE1nB3RTe7I9omH7V6SoeREYmvWyiPnzAsxRFl5uQkZZEde7Jtl9lq7RVKlA+pBalJyujDtfc0tWmEIr0uZhSjXeVkmE0mlLtpWzLi5cbEaW3iUrcJhUqIumlTO9UOC5sBTGxDXJiHi5wPbIWaNfWeh7+V6eQHbU2pmf+eiSNRZvwL9r548CCcrV7YuRHSSUgh3d+eqKlxJtTfoCP2QWJgx5148FicCfX2KY/3bkv38Pi5rBgtNE8S99d3JmCk0Bz+fr7Bm48JJ4jgsGDB44QmP+GaTHG7nssvBzBOqP8B2EwAT0Mk/oB50swwxgnFero7ppBioqlLRr5Q9x2djGry5ABRgI2BH0EinlsSjoTypPQOpzJeT/Bpk5WwkcDWEkNBPHaMkdDqsmdQWqRMmwf7H/UIecSK67F8lqOotMOAGnSvtSzfO8UTQCkaA+t+Awv5cKQF8+1iG1c5MVVWM3Ijf9OM6+tScYC+wrFt4nXMXNfflPPFUa+i89nCxLTfKZ1P0/8S2Dy4idcxE+qtYSt24etyvUqfRL5YpcgunUNzx2E7e401TEY+3PbusiCQZo5BM6Eb/Mt5sc+62VmkHBRUbjnzz1wbhkI9WDe+C5fSd3dwTOsVyrHpjvILHiHYrpXYnQPjGW3WnRl03tVjZ97+lpC5MxFiLNRrphTzUXttlO99bhfgz+YxKpWYLpZUWjj2yQhpvyOtZuIlYC60pZa2s4xMbDGjUi29lhidZdVQjoXQeyVGY2GlhWMVo72XNhdWWjijklFbLV1aaeFYCZVr6emtWp/K9l26/bAU7GZUqaUZZJlm4pXxNdRhDa6WpaYMvc/Z/dWc6qsCYREqC3a+gMfn0ajDb268/nng2XgJfS4A/gHaixgG/T50vgAAAABJRU5ErkJggg==';
+
   function createPointIcon(imgUrl, altText, variant, size) {
     return L.divIcon({
       className: 'map-pin-wrapper',
@@ -394,7 +395,7 @@
           alt="Foto lokasi TPA Mojokerto"
           class="popup-photo"
           referrerpolicy="no-referrer"
-          onerror="this.style.display='none'"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='gambartpa';}else{this.style.display='none';}"
         />
         <div class="popup-card">
           <div class="popup-kicker">Titik Acuan Utama</div>
@@ -792,7 +793,7 @@
     tpaSpotlightCard.innerHTML = `
       <div class="tpa-photo-wrap" id="tpaPhotoWrap">
         <img
-          src="/gambartpa"
+          src="images/tpa-mojokerto.jpg"
           alt="Foto lokasi TPA Mojokerto"
           class="tpa-photo"
           id="tpaSpotlightImg"
@@ -812,6 +813,11 @@
     const img = document.getElementById('tpaSpotlightImg');
     if (img) {
       img.addEventListener('error', () => {
+        if (!img.dataset.triedFallback) {
+          img.dataset.triedFallback = '1';
+          img.src = 'gambartpa';
+          return;
+        }
         const wrap = document.getElementById('tpaPhotoWrap');
         if (wrap) {
           wrap.innerHTML = '<div class="tpa-photo-fallback"><i class="fas fa-image" aria-hidden="true"></i><span>Foto TPA tidak tersedia</span></div>';

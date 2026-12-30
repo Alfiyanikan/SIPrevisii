@@ -9,7 +9,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-const staticDirs = ['css', 'data', 'js', 'legend', 'webfonts'];
+const staticDirs = ['css', 'data', 'images', 'js', 'legend', 'webfonts'];
 for (const dir of staticDirs) {
   app.use(`/${dir}`, express.static(path.join(__dirname, dir)));
 }
