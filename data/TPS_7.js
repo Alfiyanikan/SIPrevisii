@@ -1,0 +1,1 @@
+var json_TPS_7 = {"type":"FeatureCollection","name":"TPS_7","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Keterangan":"Rencana TPS"},"geometry":{"type":"Point","coordinates":[112.381617069716086,-7.36402873597758]}}]}

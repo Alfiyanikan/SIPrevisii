@@ -1,0 +1,16 @@
+{
+  "name": "sip-mojokerto-tpa-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Peta Estimasi Lokasi TPA Kabupaten Mojokerto dengan Metode WO (WebGIS)",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check js/app.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check js/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Peta Estimasi Lokasi TPA Kabupaten Mojokerto",
+  "description": "Peta estimasi lokasi TPA Kabupaten Mojokerto dengan metode Weighted Overlay (WO).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

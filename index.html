@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta Estimasi Lokasi TPA Kabupaten Mojokerto</title>
+    <meta
+      name="description"
+      content="Peta interaktif estimasi lokasi TPA Kabupaten Mojokerto dengan metode Weighted Overlay (WO), dilengkapi statistik kecamatan dan analisis jarak TPS ke TPA."
+    />
+    <meta property="og:title" content="Peta Estimasi Lokasi TPA Kabupaten Mojokerto" />
+    <meta
+      property="og:description"
+      content="Peta interaktif estimasi lokasi TPA Kabupaten Mojokerto dengan metode Weighted Overlay (WO), dilengkapi statistik kecamatan dan analisis jarak TPS ke TPA."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/leaflet.css" />
+    <link rel="stylesheet" href="css/L.Control.Locate.min.css" />
+    <link rel="stylesheet" href="css/fontawesome-all.min.css" />
+    <link rel="stylesheet" href="css/leaflet-measure.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div class="topbar-logo-wrap" id="logoWrap">
+            <img
+              src="Logo%20Mojokerto.png"
+              alt="Lambang Kabupaten Mojokerto"
+              class="topbar-logo"
+              id="topbarLogo"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <h1 class="topbar-title">Peta Estimasi Lokasi TPA Kabupaten Mojokerto</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btnResetView" class="btn" title="Kembalikan tampilan awal peta">
+            <i class="fas fa-crosshairs" aria-hidden="true"></i>
+            <span class="btn-label-desktop">Reset Peta</span>
+          </button>
+          <button
+            type="button"
+            id="btnToggleSidebar"
+            class="btn btn-primary"
+            aria-expanded="true"
+            aria-controls="sidebar"
+          >
+            <i class="fas fa-sliders-h" aria-hidden="true"></i>
+            <span class="btn-label-desktop" id="toggleSidebarLabel">Sembunyikan Panel</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <aside id="sidebar" class="sidebar" aria-label="Panel informasi dan kontrol peta">
+          <nav class="sidebar-tabs" role="tablist" aria-label="Navigasi panel">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tabLayer"
+              data-tab="tabLayer"
+            >
+              Layer
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tabStatistik"
+              data-tab="tabStatistik"
+            >
+              Statistik
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tabJarak"
+              data-tab="tabJarak"
+            >
+              Jarak
+            </button>
+          </nav>
+
+          <div class="sidebar-body">
+            <!-- Tab 1: Layer & Legenda -->
+            <section id="tabLayer" class="tab-panel active" role="tabpanel">
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Peta Dasar</h2>
+                </div>
+                <div class="segmented" id="basemapControl" role="group" aria-label="Pilih peta dasar">
+                  <button type="button" class="seg-btn active" data-basemap="satellite">Satelit</button>
+                  <button type="button" class="seg-btn" data-basemap="osm">Jalan</button>
+                  <button type="button" class="seg-btn" data-basemap="topo">Topografi</button>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Layer & Transparansi</h2>
+                </div>
+                <div id="layerControlList" class="layer-list"></div>
+              </div>
+
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Legenda Raster & Buffer</h2>
+                </div>
+
+                <div class="legend-group">
+                  <div class="legend-subtitle">Weighted Overlay (Kesesuaian Lahan)</div>
+                  <div class="legend-rows">
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: #1a9641;"></span>
+                      <span>Tinggi / Sangat Sesuai</span>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: #ffffbf;"></span>
+                      <span>Sedang / Cukup Sesuai</span>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: #d7191c;"></span>
+                      <span>Rendah / Kurang Sesuai</span>
+                    </div>
+                  </div>
+                  <p class="section-note">
+                    Hasil tumpang susun terbobot (WO) dari beberapa kriteria penentuan lokasi TPA.
+                  </p>
+                </div>
+
+                <div class="legend-group">
+                  <div class="legend-subtitle">Kemiringan Lereng</div>
+                  <div class="legend-gradient" aria-hidden="true"></div>
+                  <div class="legend-gradient-labels">
+                    <span>Datar (Rendah)</span>
+                    <span>Agak Curam</span>
+                    <span>Curam (Tinggi)</span>
+                  </div>
+                </div>
+
+                <div class="legend-group">
+                  <div class="legend-subtitle">Buffer Jarak TPA</div>
+                  <div class="legend-rows">
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: rgba(235, 6, 6, 0.35); border-color: #b91c1c;"></span>
+                      <span class="tabular-nums">Radius 5.000 m (Zona 1)</span>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: rgba(246, 236, 62, 0.4); border-color: #b45309;"></span>
+                      <span class="tabular-nums">Radius 10.000 m (Zona 2)</span>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-chip" style="background: rgba(231, 153, 112, 0.4); border-color: #9a3412;"></span>
+                      <span class="tabular-nums">Radius 15.000 m (Zona 3)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tab 2: Statistik Kecamatan -->
+            <section id="tabStatistik" class="tab-panel" role="tabpanel">
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Ringkasan Kabupaten Mojokerto</h2>
+                </div>
+                <div id="kpiGrid" class="kpi-grid"></div>
+                <div id="kpiHighlights" class="meta-line"></div>
+                <p class="section-note">
+                  Menampilkan 17 kecamatan dengan data kepadatan lengkap. Poligon perbatasan luar tetap tampil pada peta sebagai konteks wilayah.
+                </p>
+              </div>
+
+              <div class="section">
+                <label class="switch-row" for="toggleChoropleth">
+                  <div>
+                    <div class="switch-label">Pewarnaan Kepadatan (Choropleth)</div>
+                    <div class="switch-sub">Tampilkan gradasi kepadatan jiwa/km² di peta</div>
+                  </div>
+                  <input type="checkbox" id="toggleChoropleth" />
+                </label>
+                <div id="choroplethLegend" hidden>
+                  <div class="choropleth-gradient" aria-hidden="true"></div>
+                  <div class="legend-gradient-labels mono">
+                    <span id="choroMin">0</span>
+                    <span>Sedang</span>
+                    <span id="choroMax">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Daftar Kecamatan</h2>
+                </div>
+                <div class="search-input-wrap">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    id="kecSearchInput"
+                    class="search-input"
+                    placeholder="Cari nama kecamatan..."
+                    aria-label="Cari nama kecamatan"
+                  />
+                </div>
+                <div class="segmented" id="kecSortControl" role="group" aria-label="Urutkan kecamatan" style="margin-bottom: 10px;">
+                  <button type="button" class="seg-btn active" data-sort="kepadatan">Terpadat</button>
+                  <button type="button" class="seg-btn" data-sort="luas">Terluas</button>
+                  <button type="button" class="seg-btn" data-sort="nama">Nama</button>
+                </div>
+                <div class="data-table-wrap">
+                  <table class="data-table" aria-label="Statistik kecamatan Kabupaten Mojokerto">
+                    <thead>
+                      <tr>
+                        <th scope="col">Kecamatan</th>
+                        <th scope="col" class="num">Jiwa/km²</th>
+                        <th scope="col" class="num">Luas (ha)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="kecTableBody"></tbody>
+                  </table>
+                  <div id="kecEmptyState" class="empty-state" hidden>
+                    <p>Tidak ada kecamatan yang cocok dengan pencarian Anda.</p>
+                    <button type="button" id="btnResetKecSearch" class="btn btn-sm">Reset Pencarian</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tab 3: Jarak TPS ke TPA -->
+            <section id="tabJarak" class="tab-panel" role="tabpanel">
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Titik Acuan TPA Mojokerto</h2>
+                </div>
+                <div class="tpa-card" id="tpaSpotlightCard"></div>
+              </div>
+
+              <div class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Jarak TPS ke TPA (Haversine)</h2>
+                  <button type="button" id="btnClearDistance" class="btn btn-ghost btn-sm" hidden>
+                    Hapus Garis
+                  </button>
+                </div>
+                <div class="kpi-grid" id="distanceKpiGrid" style="margin-bottom: 10px;"></div>
+                <div class="segmented" id="tpsFilterControl" role="group" aria-label="Filter jenis TPS" style="margin-bottom: 10px;">
+                  <button type="button" class="seg-btn active" data-filter="all">Semua</button>
+                  <button type="button" class="seg-btn" data-filter="eksisting">Eksisting</button>
+                  <button type="button" class="seg-btn" data-filter="rencana">Rencana</button>
+                </div>
+                <div class="data-table-wrap">
+                  <table class="data-table" aria-label="Jarak titik TPS menuju TPA Mojokerto">
+                    <thead>
+                      <tr>
+                        <th scope="col">Titik TPS</th>
+                        <th scope="col" class="num">Jarak</th>
+                        <th scope="col">Zona Buffer</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tpsTableBody"></tbody>
+                  </table>
+                </div>
+                <p class="section-note">
+                  Klik salah satu baris untuk menampilkan garis jarak garis lurus ke TPA Mojokerto.
+                </p>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <main class="map-stage">
+          <div id="map" aria-label="Peta interaktif Kabupaten Mojokerto"></div>
+
+          <div id="coordsReadout" class="coords-readout" aria-live="off">
+            Lat -7.5468 · Lon 112.5027
+          </div>
+
+          <div class="compass-widget" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#334155" stroke-width="2" />
+              <polygon points="50,10 58,50 50,44 42,50" fill="#dc2626" stroke="#334155" stroke-width="1" />
+              <polygon points="50,90 58,50 50,56 42,50" fill="#94a3b8" stroke="#334155" stroke-width="1" />
+              <text x="50" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Plus Jakarta Sans, sans-serif">U</text>
+              <text x="50" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">S</text>
+              <text x="80" y="54" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">T</text>
+              <text x="20" y="54" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">B</text>
+              <circle cx="50" cy="50" r="3" fill="#0f172a" />
+            </svg>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/leaflet.js"></script>
+    <script src="js/L.Control.Locate.min.js"></script>
+    <script src="js/leaflet-hash.js"></script>
+    <script src="js/Autolinker.min.js"></script>
+    <script src="js/leaflet-measure.js"></script>
+
+    <script src="data/BufferTPA_3.js"></script>
+    <script src="data/KotaMojokerto_4.js"></script>
+    <script src="data/AdministrasiKecamatan_5.js"></script>
+    <script src="data/TPAMOJOKERTO_6.js"></script>
+    <script src="data/TPS_7.js"></script>
+    <script src="data/TPSEksisting_8.js"></script>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
